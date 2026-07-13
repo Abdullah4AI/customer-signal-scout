@@ -111,6 +111,10 @@ test('CLI installs and safely updates the skill at an explicit target', async ()
   assert.match(skill, /^name: find-first-customers$/m);
   assert.match(run.stdout, /Installed find-first-customers/);
 
+  const standalone = spawnSync(process.execPath, [path.join(target, 'scripts', 'build-report.mjs'), '--input', fixture, '--validate-only'], { encoding: 'utf8' });
+  assert.equal(standalone.status, 0, standalone.stderr);
+  assert.match(standalone.stdout, /Valid: 5 prospects/);
+
   const update = spawnSync(process.execPath, args, { encoding: 'utf8' });
   assert.equal(update.status, 0, update.stderr);
   assert.match(update.stdout, /Updated find-first-customers/);
