@@ -1,0 +1,45 @@
+{
+  "name": "customer-signal-scout",
+  "version": "1.0.0",
+  "description": "An installable Codex skill for finding evidence-backed early customers from public buying signals.",
+  "type": "module",
+  "bin": {
+    "customer-signal-scout": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "skill",
+    "fixtures",
+    "tests",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "demo": "node src/cli.mjs report --input fixtures/demo-prospects.json --out demo-report",
+    "install-skill": "node src/cli.mjs install",
+    "validate": "node src/cli.mjs validate --input fixtures/demo-prospects.json",
+    "test": "node --test",
+    "check": "npm run validate && npm test && npm run demo"
+  },
+  "keywords": [
+    "codex",
+    "agent-skill",
+    "customer-discovery",
+    "sales",
+    "lead-research",
+    "startup"
+  ],
+  "author": "Abdullah AlRashoudi",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abdullah4AI/customer-signal-scout.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Abdullah4AI/customer-signal-scout/issues"
+  },
+  "homepage": "https://github.com/Abdullah4AI/customer-signal-scout#readme"
+}

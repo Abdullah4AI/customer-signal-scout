@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Abdullah4AI/customer-signal-scout/prospect-schema.json",
+  "title": "Customer Signal Scout evidence bundle",
+  "type": "object",
+  "required": ["startup", "prospects"],
+  "properties": {
+    "startup": {
+      "type": "object",
+      "required": ["name", "one_liner"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": ["string", "null"], "format": "uri", "pattern": "^https?://" },
+        "one_liner": { "type": "string", "minLength": 1 },
+        "icp": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "freshness_days": { "type": "integer", "minimum": 1 },
+        "max_prospects": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "prospects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "organization", "signal_type", "source", "why_fit", "why_now", "scores"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "organization": { "type": "string", "minLength": 1 },
+          "signal_type": {
+            "enum": ["pain", "buying-intent", "migration", "tool-switching", "hiring", "budget", "evaluation", "request-for-recommendation", "workflow-gap", "other"]
+          },
+          "source": { "$ref": "#/$defs/evidence" },
+          "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+          "why_fit": { "type": "string", "minLength": 1 },
+          "why_now": { "type": "string", "minLength": 1 },
+          "scores": {
+            "type": "object",
+            "required": ["fit", "intent", "authority", "reachability"],
+            "additionalProperties": false,
+            "properties": {
+              "fit": { "$ref": "#/$defs/score" },
+              "intent": { "$ref": "#/$defs/score" },
+              "authority": { "$ref": "#/$defs/score" },
+              "reachability": { "$ref": "#/$defs/score" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "evidence": {
+      "type": "object",
+      "required": ["url", "platform", "date", "excerpt"],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "platform": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "format": "date" },
+        "author": { "type": ["string", "null"] },
+        "excerpt": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
